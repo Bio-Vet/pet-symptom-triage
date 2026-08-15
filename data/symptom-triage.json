@@ -1,0 +1,378 @@
+{
+ "meta": {
+  "name": "pet-symptom-triage",
+  "description": "Vet-reviewed symptom triage for pets: sign → species → urgency level (immediate / same-day / planned)",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "attribution": "BioVet veterinary clinic network, Moscow — https://bio.vet",
+  "reviewed_by": "Veterinarians of the BioVet clinic network (Moscow, 20 clinics, 24/7)",
+  "last_review": "2026-08-16",
+  "levels": {
+   "red": "Life-threatening — go to a clinic immediately",
+   "orange": "See a veterinarian today",
+   "green": "No listed signs — plan a routine visit if worried"
+  },
+  "provenance": "Source: production triage assistant at bio.vet/chto-delat (built and used by a 20-clinic network). Full sign list, including bird/reptile/exotic specifics, confirmed by BioVet veterinarians on 2026-08-16.",
+  "disclaimer": "Triage aid, not a diagnosis. When in doubt, call a veterinarian — the tool deliberately overestimates urgency, never underestimates it."
+ },
+ "signs": [
+  {
+   "id": "breath",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Labored breathing, wheezing, blue tongue or gums",
+    "ru": "Дыхание тяжёлое, хрипит, язык или дёсны посинели"
+   }
+  },
+  {
+   "id": "breath-bird",
+   "level": "red",
+   "species": [
+    "bird"
+   ],
+   "label": {
+    "en": "Open-beak breathing, tail bobbing with each breath",
+    "ru": "Дышит с открытым клювом, хвост качается в такт дыханию"
+   }
+  },
+  {
+   "id": "collapse",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "bird",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Unconscious: cannot stand, unresponsive",
+    "ru": "Без сознания: не встаёт, не реагирует"
+   }
+  },
+  {
+   "id": "seizure",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "bird",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Seizures",
+    "ru": "Судороги"
+   }
+  },
+  {
+   "id": "bleeding",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "bird",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Severe bleeding that does not stop",
+    "ru": "Кровотечение сильное, не останавливается"
+   }
+  },
+  {
+   "id": "bloat",
+   "level": "red",
+   "species": [
+    "dog"
+   ],
+   "label": {
+    "en": "Distended abdomen, unproductive retching",
+    "ru": "Вздулся живот, позывы к рвоте без результата"
+   }
+  },
+  {
+   "id": "urine",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog"
+   ],
+   "label": {
+    "en": "Cannot urinate (visits litter box in vain, cries)",
+    "ru": "Не может помочиться (ходит на лоток впустую, кричит)"
+   }
+  },
+  {
+   "id": "poison",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "bird",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Poisoning: ate poison, medication or a toxic plant",
+    "ru": "Отравление: съел яд, лекарство, ядовитое растение"
+   }
+  },
+  {
+   "id": "trauma",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Trauma: hit by a car, fell from height, strong blow",
+    "ru": "Травма: сбила машина, упал с высоты, сильный удар"
+   }
+  },
+  {
+   "id": "trauma-small",
+   "level": "red",
+   "species": [
+    "bird",
+    "reptile"
+   ],
+   "label": {
+    "en": "Trauma: fell, was squeezed, attacked by a cat or dog",
+    "ru": "Травма: упал, придавили, напала кошка или собака"
+   }
+  },
+  {
+   "id": "heat",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Heat stroke: hot, staggering, heavy drooling",
+    "ru": "Тепловой удар: горячий, шатается, обильная слюна"
+   }
+  },
+  {
+   "id": "heat-terra",
+   "level": "red",
+   "species": [
+    "reptile"
+   ],
+   "label": {
+    "en": "Overheating: lay under a lamp or in the sun too long, not moving",
+    "ru": "Перегрев: долго лежал под лампой или на солнце, не двигается"
+   }
+  },
+  {
+   "id": "birth",
+   "level": "red",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Labor: contractions over an hour with no newborn",
+    "ru": "Роды: схватки больше часа без появления детёныша"
+   }
+  },
+  {
+   "id": "nofood-rodent",
+   "level": "red",
+   "species": [
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Not eating and not defecating for several hours",
+    "ru": "Не ест и не ходит в туалет несколько часов"
+   }
+  },
+  {
+   "id": "bird-floor",
+   "level": "red",
+   "species": [
+    "bird"
+   ],
+   "label": {
+    "en": "Sitting fluffed up on the cage floor, unresponsive",
+    "ru": "Сидит нахохлившись на дне клетки, не реагирует"
+   }
+  },
+  {
+   "id": "vomit",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Vomiting or diarrhea several times a day",
+    "ru": "Рвота или понос несколько раз за день"
+   }
+  },
+  {
+   "id": "blood",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Blood in urine, stool or vomit",
+    "ru": "Кровь в моче, кале или рвоте"
+   }
+  },
+  {
+   "id": "dropping",
+   "level": "orange",
+   "species": [
+    "bird",
+    "reptile"
+   ],
+   "label": {
+    "en": "Droppings changed: liquid, bloody, unusual color",
+    "ru": "Помёт изменился: жидкий, с кровью, необычного цвета"
+   }
+  },
+  {
+   "id": "nofood",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "bird"
+   ],
+   "label": {
+    "en": "Not eating for over a day",
+    "ru": "Не ест больше суток"
+   }
+  },
+  {
+   "id": "nofood-rept",
+   "level": "orange",
+   "species": [
+    "reptile"
+   ],
+   "label": {
+    "en": "Not eating longer than usual and visibly losing weight",
+    "ru": "Не ест дольше обычного и заметно худеет"
+   }
+  },
+  {
+   "id": "lethargy",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Lethargy: hiding, not itself",
+    "ru": "Вялость: прячется, не похож на себя"
+   }
+  },
+  {
+   "id": "lethargy-rept",
+   "level": "orange",
+   "species": [
+    "reptile"
+   ],
+   "label": {
+    "en": "Not moving or reacting even after warming up",
+    "ru": "Не двигается и не реагирует даже после прогрева"
+   }
+  },
+  {
+   "id": "pain",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic"
+   ],
+   "label": {
+    "en": "Pain: whining, crying out, won't let you touch",
+    "ru": "Боль: скулит, кричит, не даёт прикоснуться"
+   }
+  },
+  {
+   "id": "limp",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "exotic",
+    "reptile"
+   ],
+   "label": {
+    "en": "Lameness: not bearing weight on a limb at all",
+    "ru": "Хромота: совсем не опирается на лапу"
+   }
+  },
+  {
+   "id": "wing",
+   "level": "orange",
+   "species": [
+    "bird"
+   ],
+   "label": {
+    "en": "Drooping wing, cannot stay on the perch",
+    "ru": "Крыло висит, не может держаться на жёрдочке"
+   }
+  },
+  {
+   "id": "eye",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog",
+    "rabbit_rodent",
+    "bird",
+    "reptile",
+    "exotic"
+   ],
+   "label": {
+    "en": "Eye: injury, kept shut or clouded",
+    "ru": "Глаз: травма, закрыт или помутнел"
+   }
+  },
+  {
+   "id": "temp",
+   "level": "orange",
+   "species": [
+    "cat",
+    "dog"
+   ],
+   "label": {
+    "en": "Temperature above 39.5 °C",
+    "ru": "Температура выше 39,5 °C"
+   }
+  }
+ ]
+}

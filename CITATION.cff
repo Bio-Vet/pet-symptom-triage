@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "pet-symptom-triage: vet-reviewed symptom triage for companion animals"
+type: dataset
+authors:
+  - name: "BioVet veterinary clinic network"
+    website: "https://bio.vet"
+license: CC-BY-4.0
+repository-code: "https://github.com/Bio-Vet/pet-symptom-triage"
+url: "https://bio.vet"
+version: 1.0.0
+date-released: 2026-08-16
