@@ -1,6 +1,6 @@
 {
   "name": "pet-symptom-triage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vet-reviewed symptom triage for pets: sign → species → urgency level",
   "type": "module",
   "main": "data/symptom-triage.json",

@@ -2,18 +2,60 @@
  "meta": {
   "name": "pet-symptom-triage",
   "description": "Vet-reviewed symptom triage for pets: sign → species → urgency level (immediate / same-day / planned)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "CC-BY-4.0",
   "attribution": "BioVet veterinary clinic network, Moscow — https://bio.vet",
-  "reviewed_by": "Veterinarians of the BioVet clinic network (Moscow, 20 clinics, 24/7)",
+  "reviewed_by": "Veterinarians of the BioVet clinic network (Moscow, round-the-clock clinics)",
   "last_review": "2026-08-16",
   "levels": {
    "red": "Life-threatening — go to a clinic immediately",
    "orange": "See a veterinarian today",
    "green": "No listed signs — plan a routine visit if worried"
   },
-  "provenance": "Source: production triage assistant at bio.vet/chto-delat (built and used by a 20-clinic network). Full sign list, including bird/reptile/exotic specifics, confirmed by BioVet veterinarians on 2026-08-16.",
-  "disclaimer": "Triage aid, not a diagnosis. When in doubt, call a veterinarian — the tool deliberately overestimates urgency, never underestimates it."
+  "species": {
+   "cat": {
+    "en": "Cats",
+    "ru": "Кошки"
+   },
+   "dog": {
+    "en": "Dogs",
+    "ru": "Собаки"
+   },
+   "rabbit_rodent": {
+    "en": "Rabbits and rodents",
+    "ru": "Кролики и грызуны"
+   },
+   "bird": {
+    "en": "Birds",
+    "ru": "Птицы"
+   },
+   "reptile": {
+    "en": "Reptiles",
+    "ru": "Рептилии"
+   },
+   "exotic": {
+    "en": "Ferrets and other exotic pets not covered by the codes above — one group in the bio.vet checker",
+    "ru": "Хорьки и другие экзоты, не вошедшие в группы выше, — одна группа в помощнике bio.vet"
+   },
+   "ferret": {
+    "en": "Ferrets only — same signs as \"exotic\"",
+    "ru": "Только хорьки — те же признаки, что у «exotic»"
+   }
+  },
+  "provenance": "Source: production triage assistant at bio.vet/chto-delat (built and used by the BioVet clinic network). Full sign list, including bird/reptile/exotic specifics, confirmed by BioVet veterinarians on 2026-08-16.",
+  "disclaimer": "Triage aid, not a diagnosis. When in doubt, call a veterinarian — the tool deliberately overestimates urgency, never underestimates it.",
+  "changelog": [
+   {
+    "version": "1.0.0",
+    "date": "2026-08-16",
+    "changes": "First release: 27 signs confirmed by the veterinarians of BioVet."
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-23",
+    "changes": "Fixed: the documented species code \"ferret\" was not set on any sign, so a filter by ferret returned nothing — a false \"no warning signs\". It is now set on the 15 signs of the \"ferrets and exotics\" group, the group the vets confirmed on 2026-08-16. Added: meta.species (what each code covers, en/ru), meta.changelog, and a validator check that every documented code is used. Sign ids, Russian wording, urgency levels and all other species are unchanged; the English wording of two signs is more exact (nofood-rodent: droppings or urine; trauma-small: crushed); checked against the live assistant at bio.vet/chto-delat."
+   }
+  ]
  },
  "signs": [
   {
@@ -24,7 +66,8 @@
     "dog",
     "rabbit_rodent",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Labored breathing, wheezing, blue tongue or gums",
@@ -51,7 +94,8 @@
     "rabbit_rodent",
     "bird",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Unconscious: cannot stand, unresponsive",
@@ -67,7 +111,8 @@
     "rabbit_rodent",
     "bird",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Seizures",
@@ -83,7 +128,8 @@
     "rabbit_rodent",
     "bird",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Severe bleeding that does not stop",
@@ -122,7 +168,8 @@
     "rabbit_rodent",
     "bird",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Poisoning: ate poison, medication or a toxic plant",
@@ -136,7 +183,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Trauma: hit by a car, fell from height, strong blow",
@@ -151,7 +199,7 @@
     "reptile"
    ],
    "label": {
-    "en": "Trauma: fell, was squeezed, attacked by a cat or dog",
+    "en": "Trauma: fell, was crushed, attacked by a cat or dog",
     "ru": "Травма: упал, придавили, напала кошка или собака"
    }
   },
@@ -162,7 +210,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Heat stroke: hot, staggering, heavy drooling",
@@ -187,7 +236,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Labor: contractions over an hour with no newborn",
@@ -199,10 +249,11 @@
    "level": "red",
    "species": [
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
-    "en": "Not eating and not defecating for several hours",
+    "en": "Not eating and not passing droppings or urine for several hours",
     "ru": "Не ест и не ходит в туалет несколько часов"
    }
   },
@@ -224,7 +275,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Vomiting or diarrhea several times a day",
@@ -238,7 +290,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Blood in urine, stool or vomit",
@@ -288,7 +341,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Lethargy: hiding, not itself",
@@ -313,7 +367,8 @@
     "cat",
     "dog",
     "rabbit_rodent",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Pain: whining, crying out, won't let you touch",
@@ -328,7 +383,8 @@
     "dog",
     "rabbit_rodent",
     "exotic",
-    "reptile"
+    "reptile",
+    "ferret"
    ],
    "label": {
     "en": "Lameness: not bearing weight on a limb at all",
@@ -355,7 +411,8 @@
     "rabbit_rodent",
     "bird",
     "reptile",
-    "exotic"
+    "exotic",
+    "ferret"
    ],
    "label": {
     "en": "Eye: injury, kept shut or clouded",

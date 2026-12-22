@@ -22,5 +22,12 @@ for (const s of d.signs ?? []) {
 		if (typeof s.label?.[lang] !== "string" || s.label[lang].length < 5) err(`${at}: label.${lang} missing/short`);
 	}
 }
+// A documented code no sign carries makes every filter by it answer "no warning signs" (the 1.0.0 ferret bug).
+const used = new Set((d.signs ?? []).flatMap((s) => s.species ?? []));
+for (const sp of SPECIES) {
+	if (!used.has(sp)) err(`species ${sp}: documented but not set on any sign`);
+	if (!d.meta?.species?.[sp]?.en || !d.meta?.species?.[sp]?.ru) err(`meta.species.${sp}: en/ru description required`);
+}
+if (d.meta?.changelog?.at(-1)?.version !== d.meta?.version) err("meta.changelog: last entry must describe meta.version");
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log(`OK: ${d.signs.length} signs, ${ids.size} unique ids`);
